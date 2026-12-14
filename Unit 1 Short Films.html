@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1 Short Films - My Film Blog</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+
+    <!-- TOP OS WINDOW BAR -->
+    <div class="window-bar">
+    </div>
+
+    <!-- MINI UNIT 1 STYLE HEADER -->
+    <header class="hero-banner post-mini-hero">
+        <p class="tiny-top">✦ UNIT 1 • YEAR 1 FILMMAKING ✦</p>
+        <h1>Unit 1 Short Films</h1>
+        <p class="subtitle">| Mini Briefs and short films</p>
+
+        <hr class="banner-divider">
+
+        <nav class="main-nav post-mini-nav">
+            <a href="index.html">Main Home</a>
+            <a href="Unit 1 Homepage.html">Unit 1 Homepage</a>
+            <a href="LOOP.html">LOOP (Unit Final)</a>
+        </nav>
+    </header>
+
+    <!-- MAIN SLIDESHOW SCREENING ROOM -->
+    <main class="home-main">
+
+        <section class="box screening-room">
+            <!-- Top Reel Status Bar -->
+            <div class="reel-top-bar">
+                <span class="reel-label">PROJECTOR REEL</span>
+                <span id="slide-counter" class="reel-counter">FILM 01 / 04</span>
+            </div>
+
+            <!-- Slideshow Stage: Left Button + Active Slide + Right Button -->
+            <div class="slideshow-stage">
+
+                <button type="button" class="slide-arrow-btn prev-btn" onclick="changeSlide(-1)" aria-label="Previous short film">
+                    ←
+                </button>
+
+                <div class="slides-viewport">
+
+                    <!-- SLIDE 01 -->
+                    <article class="film-slide active">
+                        <div class="video-wrapper">
+                            <iframe 
+                                src="https://www.youtube.com/embed/grs9NVFbN98?ablejsapi=1" 
+                                title="Short Film 01" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+
+                        <div class="film-slide-details">
+                            <div class="film-slide-header">
+                                <h2>01. Composition Exercise</h2>
+                                <span class="film-specs">RUNTIME: 01:01 // 25 SEPT 2026></span>
+                            </div>
+                            <p>
+                                Our very first mini-brief focusing on composition using a set script and shotlist.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- SLIDE 02 -->
+                    <article class="film-slide">
+                        <div class="video-wrapper">
+                            <iframe 
+                                src="https://www.youtube.com/embed/lkdVHnabjs0?enablejsapi=1" 
+                                title="Short Film 02" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+
+                        <div class="film-slide-details">
+                            <div class="film-slide-header">
+                                <h2>02. "Cheese" Two hander exercise</h2>
+                                <span class="film-specs">RUNTIME: 02:30 // NOV 2026</span>
+                            </div>
+                            <p>
+                                An exercise to capture audio separate from the camera and get clean sound. We also had to match eyelines and follow the 180 degree rule.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- SLIDE 03 -->
+                    <article class="film-slide">
+                        <div class="video-wrapper">
+                            <iframe 
+                                src="https://www.youtube.com/embed/0_0FjcOq93M?enablejsapi=1"
+                                title="The Book" 
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+
+                        <div class="film-slide-details">
+                            <div class="film-slide-header">
+                                <h2>03. "The Book" One take exercise</h2>
+                                <span class="film-specs">RUNTIME: 01:27 // 5 DEC 2026</span>
+                            </div>
+                            <p>
+                                A single-take short focusing on a lesson we had on the Spielburg Oner, exploring invisible one takes and sophisticated blocking.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- SLIDE 04 -->
+                    <article class="film-slide">
+                        <div class="video-wrapper">
+                            <iframe 
+                                src="https://www.youtube.com/embed/mTJL_L1XMQ8?enablejsapi=1"
+                                title="LOOP - Unit Final" 
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+
+                        <div class="film-slide-details">
+                            <div class="film-slide-header">
+                                <h2>04. LOOP - Unit Final</h2>
+                                <span class="film-specs">RUNTIME: 01:27 // 5 DEC 2026</span>
+                            </div>
+                            <p>
+                                My unit final piece.
+                            </p>
+                        </div>
+                    </article>
+
+                </div> <!-- closes .slides-viewport cleanly after Slide 04 -->
+
+                <button type="button" class="slide-arrow-btn next-btn" onclick="changeSlide(1)" aria-label="Next short film">
+                    →
+                </button>
+
+            </div>
+
+            <!-- Bottom Quick-Jump Reel Tabs -->
+            <div class="reel-dots" id="reel-dots">
+                <button type="button" class="reel-dot active" onclick="goToSlide(0)">01</button>
+                <button type="button" class="reel-dot" onclick="goToSlide(1)">02</button>
+                <button type="button" class="reel-dot" onclick="goToSlide(2)">03</button>
+                <button type="button" class="reel-dot" onclick="goToSlide(3)">04</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer box">
+        <p>My Film Blog © 2026</p>
+    </footer>
+
+</div>
+
+<!-- SLIDESHOW SCRIPT -->
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.film-slide');
+    const dots = document.querySelectorAll('.reel-dot');
+    const counter = document.getElementById('slide-counter');
+
+    function stopCurrentVideo() {
+        const activeIframe = slides[currentSlide].querySelector('iframe');
+        if (activeIframe) {
+            // Reloads the iframe src cleanly so the previous video stops playing when switching slides
+            const currentSrc = activeIframe.src;
+            activeIframe.src = currentSrc;
+        }
+    }
+
+    function updateSlideshow() {
+        slides.forEach((slide, index) => {
+            slide.classList.toggle('active', index === currentSlide);
+        });
+        dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === currentSlide);
+        });
+
+        const num = String(currentSlide + 1).padStart(2, '0');
+        const total = String(slides.length).padStart(2, '0');
+        counter.textContent = `FILM ${num} / ${total}`;
+    }
+
+    function changeSlide(direction) {
+        stopCurrentVideo();
+        currentSlide = (currentSlide + direction + slides.length) % slides.length;
+        updateSlideshow();
+    }
+
+    function goToSlide(index) {
+        if (index === currentSlide) return;
+        stopCurrentVideo();
+        currentSlide = index;
+        updateSlideshow();
+    }
+
+    // Allow Left/Right arrow keys on keyboard to flip slides
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') changeSlide(-1);
+        if (e.key === 'ArrowRight') changeSlide(1);
+    });
+</script>
+
+</body>
+</html>

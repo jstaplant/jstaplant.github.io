@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 2 Short Films - My Film Blog</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+
+    <!-- TOP OS WINDOW BAR -->
+    <div class="window-bar">
+    </div>
+
+    <!-- MINI UNIT 2 STYLE HEADER -->
+    <header class="hero-banner archive-hero unit2-hero">
+        <p class="tiny-top">✦ Digital media and filmmaking course: Year 1 ✦</p>
+        <h1>Unit 2 short films viewer</h1>
+        <p class="subtitle">Short films and unit final</p>
+
+        <hr class="banner-divider">
+
+        <nav class="main-nav archive-nav">
+            <a href="index.html">Main Home</a>
+             <a href="Unit 2 Homepage.html">Unit 2 Homepage</a>
+            <a href="production-diary-unit2-final.html"> Unit Final Production Diary</a>
+        </nav>
+    </header>
+
+    <!-- MAIN SLIDESHOW SCREENING ROOM -->
+    <main class="home-main">
+
+        <section class="box screening-room">
+            <!-- Top Reel Status Bar -->
+            <div class="reel-top-bar">
+                <span class="reel-label">PROJECTOR REEL</span>
+                <span id="slide-counter" class="reel-counter">FILM 01 / 01</span>
+            </div>
+
+            <!-- Slideshow Stage: Left Button + Active Slide + Right Button -->
+            <div class="slideshow-stage">
+
+                <button type="button" class="slide-arrow-btn prev-btn" onclick="changeSlide(-1)" aria-label="Previous short film">
+                    ←
+                </button>
+
+                <div class="slides-viewport">
+
+                    <!-- PLACEHOLDER SLIDE 01 -->
+                    <article class="film-slide active">
+                        <div class="video-wrapper empty-reel-frame">
+                            <div class="empty-reel-message">
+                                <p class="empty-reel-title">oops, no videos yet (0_o)</p>
+                                <p class="empty-reel-sub">Unit 2 screenings will be here.</p>
+                            </div>
+                        </div>
+
+                        <div class="film-slide-details">
+                            <div class="film-slide-header">
+                                <h2>01. Unit 2 film</h2>
+                                <span class="film-specs">No films yet</span>
+                            </div>
+                            <p>
+                                No short films for Unit 2 yet. 
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+                <button type="button" class="slide-arrow-btn next-btn" onclick="changeSlide(1)" aria-label="Next short film">
+                    →
+                </button>
+
+            </div>
+
+            <!-- Bottom Quick-Jump Reel Tabs -->
+            <div class="reel-dots" id="reel-dots">
+                <button type="button" class="reel-dot active" onclick="goToSlide(0)">01</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer box">
+        <p>My Film Blog © 2026</p>
+    </footer>
+
+</div>
+
+<!-- SLIDESHOW SCRIPT -->
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.film-slide');
+    const dots = document.querySelectorAll('.reel-dot');
+    const counter = document.getElementById('slide-counter');
+
+    function stopCurrentVideo() {
+        const activeIframe = slides[currentSlide].querySelector('iframe');
+        if (activeIframe) {
+            const currentSrc = activeIframe.src;
+            activeIframe.src = currentSrc;
+        }
+    }
+
+    function updateSlideshow() {
+        slides.forEach((slide, index) => {
+            slide.classList.toggle('active', index === currentSlide);
+        });
+        dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === currentSlide);
+        });
+
+        const num = String(currentSlide + 1).padStart(2, '0');
+        const total = String(slides.length).padStart(2, '0');
+        counter.textContent = `FILM ${num} / ${total}`;
+    }
+
+    function changeSlide(direction) {
+        stopCurrentVideo();
+        currentSlide = (currentSlide + direction + slides.length) % slides.length;
+        updateSlideshow();
+    }
+
+    function goToSlide(index) {
+        if (index === currentSlide) return;
+        stopCurrentVideo();
+        currentSlide = index;
+        updateSlideshow();
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') changeSlide(-1);
+        if (e.key === 'ArrowRight') changeSlide(1);
+    });
+</script>
+
+</body>
+</html>

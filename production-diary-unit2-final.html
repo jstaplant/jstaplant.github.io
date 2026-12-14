@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production diary</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page zine-layout">
+    <nav class="main-nav box">
+        <a href="index.html">Home</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#about">About</a>
+    </nav>
+
+    <!-- STAGE 1 -->
+    <section class="split-stage">
+        <aside class="stage-side">
+            <span class="stage-num">01 // </span>
+            <h2>Development: coming up with an idea</h2>
+            <p class="stage-note">Initial brief, research and development.</p>
+        </aside>
+
+        <div class="stage-main">
+            <h3>The Brief</h3>
+            <p>The breif for our final project for unit 2 is a short film exploring the theme of isolation. I will start with researching isolation to find out why people can end up isolated or how they can feel isolated, as well as films that have already explored this concept.</p>
+
+            <h3>The Phycology of Isolation</h3>
+            <p> Isolation from a phycolgical standpoint...</p>    
+        </div>
+    </section>
+
+    <!-- STAGE 2 (Repeat this split-stage pattern for Project: Loop, Production, Post-Production) -->
+    <section class="split-stage">
+        <aside class="stage-side">
+            <span class="stage-num">02 //</span>
+            <h2>Development: Evaluating and pitching my Idea</h2>
+            <p class="stage-note">My influences, genre conventions and pitch preperation.</p>
+        </aside>
+
+        <div class="stage-main">
+            <h3>The Pitch</h3>
+            <p>
+            This will be my second pitch. My first was...
+            </p>
+            <!-- Continue with Research, Locations, Screenplay, Shot List -->
+
+            <div class="pitch-slider-box">
+            <div class="slider-header">
+            <span>PITCH_DECK_SLIDES</span>
+            <span id="slide-counter">1 / 11</span>
+    </div>
+    
+    <div class="slider-screen">
+        <!-- Replace slide1.jpg with the actual filename of your first slide image -->
+        <img id="pitch-image" src="images/pitch-slide-1.jpg" alt="Pitch Slide">
+    </div>
+
+    <div class="slider-controls">
+        <button class="btn-outline" onclick="changeSlide(-1)">< PREV</button>
+        <button class="btn-outline" onclick="changeSlide(1)">NEXT ></button>
+    </div>
+</div>
+
+
+        </div>
+
+
+    </section>
+</div>
+
+<script>
+    // List your slide image filenames here!
+    const slides = [
+        "images/pitch-slide-1.jpg",
+        "images/pitch-slide-2.jpg",
+        "images/pitch-slide-3.jpg",
+        "images/pitch-slide-4.jpg",
+        "images/pitch-slide-5.jpg",
+        "images/pitch-slide-6.jpg",
+        "images/pitch-slide-7.jpg",
+        "images/pitch-slide-8.jpg",
+        "images/pitch-slide-9.jpg",
+        "images/pitch-slide-10.jpg",
+        "images/pitch-slide-11.jpg",
+    ];
+
+    let currentIndex = 0;
+
+    function changeSlide(direction) {
+        currentIndex += direction;
+        
+        // Loop back around if at the start or end
+        if (currentIndex < 0) {
+            currentIndex = slides.length - 1;
+        } else if (currentIndex >= slides.length) {
+            currentIndex = 0;
+        }
+
+        // Update image source and counter text
+        document.getElementById("pitch-image").src = slides[currentIndex];
+        document.getElementById("slide-counter").textContent = (currentIndex + 1) + " / " + slides.length;
+    }
+</script>
+</body>

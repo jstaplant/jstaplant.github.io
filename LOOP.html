@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project: Loop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page zine-layout">
+    <nav class="main-nav box">
+        <a href="index.html">Home</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#about">About</a>
+    </nav>
+
+    <!-- STAGE 1 -->
+    <section class="split-stage">
+        <aside class="stage-side">
+            <span class="stage-num">01 //</span>
+            <h2>Drafting and Pitching an Idea</h2>
+            <p class="stage-note">Initial brief and practicing writing screenplay</p>
+        </aside>
+
+        <div class="stage-main">
+            <h3>The Brief</h3>
+            <p>Our brief was very open, we were to come up with three different ideas for short films under 5 minutes. We had to then select a final idea to move forward with, and explain our decision. I came up with three ideas, unseen, loop and hanahaki. Ultimately I decided to go forward with loop as I thought it would be a challenge, allow for experimentation and feel more unique as a final project. </p>
+
+            <h3>Practicing Screenplay</h3>
+            <p>In class we got a lesson on how to write a screenplay. As part of the lesson we came up with an idea and wrote an initial short screenplay. We linked this to our research into the creative process. I found that trying to come up with something interesting, without any kind of creative exercise or prompt was very difficult. What I chose to do was give myself some inspsiration from looking at other media.</p>
+
+            <!-- Offset Lyrics Pull-Box -->
+            <blockquote class="lyrics-quote">
+                "The Holy Hour" — The Cure<br>
+                <span>
+                  "I kneel and wait in silence<br> 
+                  As one by one the people slip away<br>
+                  Into the night<br>
+                  The quiet and empty bodies<br>
+                  Kiss the ground before they pray<br>
+                  Kiss the ground<br> 
+                  And slip away<br>
+                  <br>
+                  I sit and listen dreamlessly<br> 
+                  A promise of salvation makes me stay<br> 
+                  Then look at your face<br> 
+                  And feel my heart pushed in<br> 
+                  As all around the children play<br> 
+                  The games they tired of yesterday<br> 
+                  They play<br> 
+                  They play<br>
+                  <br> 
+                  I stand and hear my voice<br> 
+                  Cry out<br> 
+                  A wordless scream at ancient power<br> 
+                  It breaks against stone<br> 
+                  I softly leave you crying<br> 
+                  I cannot hold what you devour<br> 
+                  The sacrifice of penance<br> 
+                  In the holy hour"<br>
+
+                </span>
+            </blockquote>
+
+            <p>The main points that came to mind from these lyrics when I was jotting notes on them were: Religious expectation, isolation, a desire for connection. I then started to flesh this out into a story with my imagination. I imagined a boy sitting in a church, who is surrounded by people he feels unlike and isolated from, praying or pretending to pray to a God he feels doubtful of or unable to reach. This was largely inspired by the line "as all around the children play" I thought of the comparison between social interaction and a game, a system of rules that some people can navigate but others can't. This touches on personal feelings, expressing my own frustrations with the difficulty of communicating with people naturally.</p>
+
+    
+        </div>
+    </section>
+
+    <!-- STAGE 2 (Repeat this split-stage pattern for Project: Loop, Production, Post-Production) -->
+    <section class="split-stage">
+        <aside class="stage-side">
+            <span class="stage-num">02 //</span>
+            <h2>Project: Loop</h2>
+            <p class="stage-note">Pre-production work, my influences, location scouting, and writing screenplay.</p>
+        </aside>
+
+        <div class="stage-main">
+            <h3>The Pitch</h3>
+            <p>I gave a pitch on three different ideas I had for my film. Unseen, Loop and Hanahaki. Ultimatly, as explained in my pitch, I decided my final project would be Loop. I felt that going forward with this idea would give me more room to experiment and make something unusual. I receieved generally positive feedback. Darren said he liked the ideas I had come up with, and that my pitch was delivered well. He noted that in future I could work on the depth of my idea proposals, explaining their themes. He also said that I used some filler words, which was largly due to nervousness presenting to a group.
+                <br>
+                <br>
+                In future I will work on my presentation skills, trying to slow down my delivery of a brief to avoid unneccesary filler words. I will also try and work in deeper thought behind my project proposals, and what themes might drive a project. I also will try and cut down further on the ammount of text on my presentation slides, making them more engaging and making my speech the source of information, rather than what is on screen.
+            </p>
+            <!-- Continue with Research, Locations, Screenplay, Shot List -->
+
+            <div class="pitch-slider-box">
+            <div class="slider-header">
+            <span>PITCH_DECK_SLIDES</span>
+            <span id="slide-counter">1 / 11</span>
+    </div>
+    
+    <div class="slider-screen">
+        <!-- Replace slide1.jpg with the actual filename of your first slide image -->
+        <img id="pitch-image" src="images/pitch-slide-1.jpg" alt="Pitch Slide">
+    </div>
+
+    <div class="slider-controls">
+        <button class="btn-outline" onclick="changeSlide(-1)">< PREV</button>
+        <button class="btn-outline" onclick="changeSlide(1)">NEXT ></button>
+    </div>
+</div>
+
+
+        </div>
+
+
+    </section>
+</div>
+
+<script>
+    // List your slide image filenames here!
+    const slides = [
+        "images/pitch-slide-1.jpg",
+        "images/pitch-slide-2.jpg",
+        "images/pitch-slide-3.jpg",
+        "images/pitch-slide-4.jpg",
+        "images/pitch-slide-5.jpg",
+        "images/pitch-slide-6.jpg",
+        "images/pitch-slide-7.jpg",
+        "images/pitch-slide-8.jpg",
+        "images/pitch-slide-9.jpg",
+        "images/pitch-slide-10.jpg",
+        "images/pitch-slide-11.jpg",
+    ];
+
+    let currentIndex = 0;
+
+    function changeSlide(direction) {
+        currentIndex += direction;
+        
+        // Loop back around if at the start or end
+        if (currentIndex < 0) {
+            currentIndex = slides.length - 1;
+        } else if (currentIndex >= slides.length) {
+            currentIndex = 0;
+        }
+
+        // Update image source and counter text
+        document.getElementById("pitch-image").src = slides[currentIndex];
+        document.getElementById("slide-counter").textContent = (currentIndex + 1) + " / " + slides.length;
+    }
+</script>
+</body>
